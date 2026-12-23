@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISM RUSH · 棱镜狂潮</title>
+  <meta name="description" content="PRISM RUSH 棱镜狂潮 —— 2D 俯视角音乐弹幕射击游戏" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1550'/%3E%3Cpath d='M32 12 L16 46 H48 Z' fill='none' stroke='%2339e6ff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22 33 L46 42' stroke='%23ffd166' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game-canvas" data-game-surface></canvas>
+  <div id="scene-tint" aria-hidden="true"></div>
+
+  <!-- ═══════════════ 游戏内 HUD ═══════════════ -->
+  <div id="hud" class="hud is-hidden" aria-live="off">
+    <div class="hud-tl">
+      <div class="score-label">SCORE</div>
+      <div class="score-value" id="hud-score">0</div>
+      <div class="combo-row" id="hud-combo-row">
+        <span class="combo-num" id="hud-combo">0</span>
+        <span class="combo-word">COMBO</span>
+        <span class="combo-mult" id="hud-mult">×1.00</span>
+      </div>
+      <div class="combo-timer"><i id="hud-combo-bar"></i></div>
+    </div>
+
+    <div class="hud-tc">
+      <div id="hud-stage-tag" class="stage-tag">STAGE 01 · 星环回廊</div>
+      <div id="hud-boss" class="boss-bar is-hidden">
+        <div class="boss-head">
+          <div class="boss-names">
+            <span class="boss-en" id="hud-boss-en">ASTRAL SENTINEL</span>
+            <span class="boss-name" id="hud-boss-name">星环守望者</span>
+          </div>
+          <div class="boss-phase" id="hud-boss-phase">PHASE 1</div>
+        </div>
+        <div class="boss-track">
+          <div class="boss-lag" id="hud-boss-lag"></div>
+          <div class="boss-fill" id="hud-boss-fill"></div>
+          <span class="boss-sep" style="left:66%"></span>
+          <span class="boss-sep" style="left:33%"></span>
+        </div>
+        <div class="boss-pips"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <div class="hud-tr">
+      <div class="song-chip">
+        <div class="song-chip-disc" id="hud-disc"></div>
+        <div class="song-chip-text">
+          <div class="song-chip-title" id="hud-song-title">—</div>
+          <div class="song-chip-meta"><span id="hud-song-artist">—</span> · <b id="hud-bpm">120</b> BPM</div>
+        </div>
+      </div>
+      <div class="beat-dots" id="hud-beat-dots"><i></i><i></i><i></i><i></i></div>
+      <div class="energy-bars" id="hud-energy"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="hud-bl">
+      <div class="vital-row">
+        <span class="vital-icon hp">♥</span>
+        <div class="bar hp-track"><div class="bar-lag" id="hud-hp-lag"></div><div class="bar-fill" id="hud-hp-fill"></div></div>
+        <span class="vital-num" id="hud-hp-num">100</span>
+      </div>
+      <div class="vital-row">
+        <span class="vital-icon od">⚡</span>
+        <div class="bar od-track" id="hud-od-track"><div class="bar-fill" id="hud-od-fill"></div></div>
+        <span class="vital-num" id="hud-od-num">42%</span>
+      </div>
+      <div class="vital-row dash-row">
+        <span class="vital-icon dash">➤</span>
+        <div class="bar dash-track"><div class="bar-fill" id="hud-dash-fill"></div></div>
+        <span class="vital-hint" id="hud-od-hint">SPACE 冲刺</span>
+      </div>
+    </div>
+
+    <div class="hud-br">
+      <div class="weapon-bar" id="hud-weapons"></div>
+      <div class="hud-hint">Q/E 或滚轮切换 · F/右键 超载</div>
+    </div>
+
+    <div id="hud-banner" class="banner is-hidden">
+      <div class="banner-stage" id="hud-banner-stage">STAGE 01</div>
+      <div class="banner-name" id="hud-banner-name">星环回廊</div>
+      <div class="banner-en" id="hud-banner-en">ASTRAL RING</div>
+      <div class="banner-tag" id="hud-banner-tag">在星环与极光之间起舞</div>
+    </div>
+
+    <div id="hud-warn" class="boss-warn is-hidden">
+      <div class="warn-stripe"></div>
+      <div class="warn-text">W A R N I N G</div>
+      <div class="warn-sub" id="hud-warn-sub">巨型灵体接近中 · BOSS APPROACHING</div>
+    </div>
+
+    <div id="hud-transition" class="transition is-hidden">
+      <div class="transition-kicker" id="hud-tr-kicker">STAGE CLEAR</div>
+      <div class="transition-name" id="hud-tr-name">星环回廊 · 制霸</div>
+      <div class="transition-next" id="hud-tr-next">NEXT → 熔金熔炉</div>
+    </div>
+
+    <div id="hud-odfx" class="od-fx is-hidden">OVERDRIVE</div>
+    <div id="hud-toast" class="center-toast is-hidden"></div>
+  </div>
+
+  <!-- ═══════════════ 主菜单 ═══════════════ -->
+  <div id="menu" class="screen">
+    <div class="menu-left">
+      <div class="brand">
+        <div class="brand-kicker">2D TOP-DOWN MUSIC BULLET-HELL SHOOTER</div>
+        <h1 class="brand-title"><span>PRISM</span><span class="accent">RUSH</span></h1>
+        <div class="brand-cn">棱 镜 狂 潮</div>
+        <div class="brand-line"></div>
+      </div>
+
+      <nav class="menu-nav" id="menu-nav">
+        <button class="btn btn-primary btn-xl" data-nav data-action="start-tour">
+          <span class="btn-ic">▶</span>
+          <span class="btn-text"><b>开始巡演</b><small>TOUR · 四幕连战，依次挑战四位首领</small></span>
+        </button>
+        <button class="btn btn-gold btn-xl" data-nav data-action="start-boss">
+          <span class="btn-ic">☠</span>
+          <span class="btn-text"><b>直击首领</b><small>BOSS RUSH · 直接挑战当前场景的 Boss</small></span>
+        </button>
+        <div class="nav-row">
+          <button class="btn" data-nav data-action="open-library"><span class="btn-ic">♪</span><b>曲库管理</b></button>
+          <button class="btn" data-nav data-action="open-settings"><span class="btn-ic">⚙</span><b>设置</b></button>
+          <button class="btn" data-nav data-action="open-help"><span class="btn-ic">?</span><b>操作说明</b></button>
+          <button class="btn" data-nav data-action="exit-hub"><span class="btn-ic">⏻</span><b>返回音乐中枢</b></button>
+        </div>
+      </nav>
+
+      <div class="menu-tip" id="menu-tip">
+        <span class="key">WASD</span> 移动 · <span class="key">鼠标</span> 瞄准 · <span class="key">左键</span> 射击 ·
+        <span class="key">Space</span> 冲刺 · <span class="key">F</span> 超载 · <span class="key">P</span> 暂停
+      </div>
+    </div>
+
+    <div class="menu-right">
+      <div class="panel now-playing" data-nav data-action="open-library" tabindex="0">
+        <div class="np-head">
+          <span class="np-label">SELECTED TRACK</span>
+          <span class="np-change">更换曲目 ▸</span>
+        </div>
+        <div class="np-title" id="menu-song-title">—</div>
+        <div class="np-artist" id="menu-song-artist">—</div>
+        <div class="np-wave" id="menu-song-wave"></div>
+        <div class="np-meta">
+          <div><span>BPM</span><b id="menu-song-bpm">120</b></div>
+          <div><span>时长</span><b id="menu-song-dur">0:00</b></div>
+          <div><span>格式</span><b id="menu-song-fmt">WAV</b></div>
+          <div><span>来源</span><b id="menu-song-src">内置</b></div>
+        </div>
+        <div class="np-diff" id="menu-song-diff">—</div>
+      </div>
+
+      <div class="panel menu-collection">
+        <div class="mc-head"><span>曲库</span><b id="menu-lib-count">0 首</b><span class="mc-hint">点击曲名快速切换</span></div>
+        <div class="mc-list" id="menu-lib-list"></div>
+      </div>
+    </div>
+
+    <div class="menu-bottom">
+      <div class="selector-group">
+        <div class="selector-label"><span>场景</span><small>SCENE</small></div>
+        <div class="scene-strip" id="scene-strip"></div>
+      </div>
+      <div class="selector-group diff-group">
+        <div class="selector-label"><span>难度</span><small>DIFFICULTY</small></div>
+        <div class="diff-strip" id="diff-strip"></div>
+      </div>
+      <div class="menu-status">
+        <div class="gp-chip" id="gp-chip"><i class="gp-dot"></i><span id="gp-name">未检测到手柄</span></div>
+        <div class="mode-chip" id="mode-chip">曲库模式：检测中…</div>
+        <div class="ver-chip">v1.0 · VITE + THREE.JS + RUST + CPUI</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 暂停 ═══════════════ -->
+  <div id="overlay-pause" class="overlay is-hidden">
+    <div class="dialog">
+      <div class="dlg-kicker">PAUSED</div>
+      <h2 class="dlg-title">游戏暂停</h2>
+      <div class="dlg-sub" id="pause-sub">按 Esc / P / 手柄 START 继续</div>
+      <div class="dlg-actions">
+        <button class="btn btn-primary" data-nav data-action="resume"><b>继续战斗</b></button>
+        <button class="btn" data-nav data-action="restart"><b>重新开始</b></button>
+        <button class="btn" data-nav data-action="open-settings"><b>设置 · 光强度</b></button>
+        <button class="btn" data-nav data-action="to-menu"><b>返回主菜单</b></button>
+        <button class="btn" data-nav data-action="exit-hub"><b>返回音乐中枢</b><small class="btn-hint">F10</small></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 结算 ═══════════════ -->
+  <div id="overlay-result" class="overlay is-hidden">
+    <div class="dialog dialog-wide result-dialog">
+      <div class="dlg-kicker" id="res-kicker">GAME OVER</div>
+      <h2 class="dlg-title" id="res-title">星海陨落</h2>
+      <div class="dlg-sub" id="res-sub">—</div>
+      <div class="res-rank" id="res-rank">B</div>
+      <div class="res-grid">
+        <div class="res-item"><span>得分</span><b id="res-score">0</b></div>
+        <div class="res-item"><span>最高连击</span><b id="res-combo">0</b></div>
+        <div class="res-item"><span>击破</span><b id="res-kills">0</b></div>
+        <div class="res-item"><span>擦弹</span><b id="res-graze">0</b></div>
+        <div class="res-item"><span>命中率</span><b id="res-acc">0%</b></div>
+        <div class="res-item"><span>通关进度</span><b id="res-stages">0/4</b></div>
+        <div class="res-item"><span>用时</span><b id="res-time">0:00</b></div>
+        <div class="res-item"><span>难度</span><b id="res-diff">标准</b></div>
+      </div>
+      <div class="dlg-actions">
+        <button class="btn btn-primary" data-nav data-action="restart"><b>再来一局</b></button>
+        <button class="btn" data-nav data-action="to-menu"><b>返回主菜单</b></button>
+        <button class="btn" data-nav data-action="exit-hub"><b>返回音乐中枢</b><small class="btn-hint">F10</small></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 曲库管理 ═══════════════ -->
+  <div id="modal-library" class="modal is-hidden">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <div class="dlg-kicker">MUSIC LIBRARY</div>
+          <h2 class="dlg-title">曲库管理</h2>
+        </div>
+        <button class="icon-btn" data-nav data-action="close-modal" title="关闭 (Esc / B)">✕</button>
+      </div>
+
+      <div class="lib-toolbar">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="lib-search" type="text" placeholder="搜索曲名 / 艺术家 / 格式…" autocomplete="off" />
+        </div>
+        <button class="btn btn-primary" data-nav data-action="lib-import"><b>＋ 导入歌曲</b></button>
+        <button class="btn" data-nav data-action="lib-scan"><b>⌸ 扫描文件夹</b></button>
+        <input id="lib-file-input" type="file" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.aac,.opus,.webm,.wma,.aiff,.aif" multiple hidden />
+        <input id="lib-dir-input" type="file" webkitdirectory multiple hidden />
+        <span class="lib-formats">支持 MP3 · WAV · OGG · FLAC · M4A · AAC · OPUS · WEBM 等</span>
+      </div>
+
+      <div class="lib-import-status" id="lib-import-status"></div>
+
+      <div class="lib-body">
+        <div class="lib-list" id="lib-list"></div>
+        <aside class="lib-side">
+          <div class="lib-side-title">当前选中</div>
+          <div class="lib-detail" id="lib-detail">
+            <div class="lib-detail-title" id="lib-detail-title">—</div>
+            <div class="lib-detail-artist" id="lib-detail-artist">—</div>
+            <canvas id="lib-wave-canvas" width="520" height="120"></canvas>
+            <div class="lib-detail-meta" id="lib-detail-meta"></div>
+            <div class="lib-detail-actions">
+              <button class="btn btn-primary btn-sm" data-nav data-action="lib-use"><b>✓ 选用并开始</b></button>
+              <button class="btn btn-sm" data-nav data-action="lib-preview"><b id="lib-preview-label">▶ 试听</b></button>
+              <button class="btn btn-sm" data-nav data-action="lib-rename"><b>✎ 重命名</b></button>
+              <button class="btn btn-sm" data-nav data-action="lib-fav"><b id="lib-fav-label">☆ 收藏</b></button>
+              <button class="btn btn-sm btn-danger" data-nav data-action="lib-delete"><b>删除</b></button>
+            </div>
+            <div class="lib-tips">
+              <p>· 桌面版（Rust + CPUI 音乐中枢）：曲库保存在本机 <code>data/library</code>，由 Rust 后端用 lofty 读取标签、symphonia 解码分析 BPM 与波形。</p>
+              <p>· 纯网页模式：曲库与音频保存在浏览器 IndexedDB，由 WebAudio 本地解码分析。</p>
+              <p>· 也可以把音频文件直接拖进窗口任意位置导入。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 设置 ═══════════════ -->
+  <div id="modal-settings" class="modal is-hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="dlg-kicker">SETTINGS</div>
+          <h2 class="dlg-title">设置</h2>
+        </div>
+        <button class="icon-btn" data-nav data-action="close-modal" title="关闭">✕</button>
+      </div>
+      <div class="settings-body">
+        <label class="set-row">
+          <span class="set-label">音乐音量<small>MUSIC VOLUME</small></span>
+          <input type="range" min="0" max="100" step="1" id="set-music" />
+          <b class="set-val" id="set-music-val">82</b>
+        </label>
+        <label class="set-row">
+          <span class="set-label">音效音量<small>SFX VOLUME</small></span>
+          <input type="range" min="0" max="100" step="1" id="set-sfx" />
+          <b class="set-val" id="set-sfx-val">62</b>
+        </label>
+        <label class="set-row">
+          <span class="set-label">光强度<small>LIGHT INTENSITY</small></span>
+          <input type="range" min="40" max="160" step="5" id="set-light" />
+          <b class="set-val" id="set-light-val">100</b>
+        </label>
+        <div class="set-row">
+          <span class="set-label">画质 / 泛光<small>QUALITY</small></span>
+          <div class="seg" id="set-quality">
+            <button data-q="low" data-nav>流畅</button>
+            <button data-q="mid" data-nav>均衡</button>
+            <button data-q="high" data-nav>极致</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <span class="set-label">手柄震动<small>RUMBLE</small></span>
+          <div class="seg" id="set-rumble">
+            <button data-v="1" data-nav>开启</button>
+            <button data-v="0" data-nav>关闭</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <span class="set-label">界面音效<small>UI SOUND</small></span>
+          <div class="seg" id="set-ui-sfx">
+            <button data-v="1" data-nav>开启</button>
+            <button data-v="0" data-nav>关闭</button>
+          </div>
+        </div>
+        <div class="settings-note">
+          提示：光强度 40–160（100 为默认）实时调节整体亮度、泛光强度与立体模型受光；极致画质启用完整 UnrealBloom 泛光与高像素比；流畅模式降低分辨率，适合集成显卡或远程桌面。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 操作说明 ═══════════════ -->
+  <div id="modal-help" class="modal is-hidden">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <div class="dlg-kicker">CONTROLS &amp; GUIDE</div>
+          <h2 class="dlg-title">操作说明</h2>
+        </div>
+        <button class="icon-btn" data-nav data-action="close-modal" title="关闭">✕</button>
+      </div>
+      <div class="help-grid">
+        <section class="help-card">
+          <h3>⌨ 键盘 &amp; 🖱 鼠标</h3>
+          <table class="key-table">
+            <tr><td><span class="key">W A S D</span> / <span class="key">↑↓←→</span></td><td>移动</td></tr>
+            <tr><td><span class="key">鼠标移动</span></td><td>瞄准</td></tr>
+            <tr><td><span class="key">鼠标左键</span> / <span class="key">J</span></td><td>持续射击（可长按）</td></tr>
+            <tr><td><span class="key">Space</span> / <span class="key">Shift</span></td><td>无敌冲刺（0.17s 无敌，1.05s 冷却）</td></tr>
+            <tr><td><span class="key">Q</span> / <span class="key">E</span> / <span class="key">1 2 3</span> / <span class="key">滚轮</span></td><td>切换武器</td></tr>
+            <tr><td><span class="key">F</span> / <span class="key">鼠标右键</span></td><td>超载爆发（能量满时）</td></tr>
+            <tr><td><span class="key">Esc</span> / <span class="key">P</span></td><td>暂停 / 继续</td></tr>
+          </table>
+        </section>
+        <section class="help-card">
+          <h3>🎮 手柄（Xbox / DualSense / Switch Pro · standard 映射）</h3>
+          <table class="key-table">
+            <tr><td><span class="key">左摇杆</span> / <span class="key">十字键</span></td><td>移动（菜单中为焦点导航）</td></tr>
+            <tr><td><span class="key">右摇杆</span></td><td>瞄准（无输入时自动锁定最近目标）</td></tr>
+            <tr><td><span class="key">RT</span> / <span class="key">A</span></td><td>持续射击</td></tr>
+            <tr><td><span class="key">LT</span> / <span class="key">B</span></td><td>无敌冲刺</td></tr>
+            <tr><td><span class="key">LB</span> / <span class="key">RB</span></td><td>切换武器</td></tr>
+            <tr><td><span class="key">Y</span> / <span class="key">X</span></td><td>超载爆发</td></tr>
+            <tr><td><span class="key">START</span> / <span class="key">Back</span></td><td>暂停 / 继续</td></tr>
+            <tr><td><span class="key">菜单</span></td><td>十字键或左摇杆移动焦点 · A 确认 · B 返回</td></tr>
+          </table>
+        </section>
+        <section class="help-card">
+          <h3>✦ 玩法要点</h3>
+          <ul class="help-list">
+            <li><b>擦弹（GRAZE）</b>：子弹贴近机身而不命中，可获得分数并积累超载槽。</li>
+            <li><b>超载（OVERDRIVE）</b>：能量满后启动 6.2 秒 —— 射速 ×1.8、伤害 ×1.35、得分 ×1.5，并带彩虹弹道。</li>
+            <li><b>三武器</b>：<em>脉冲连发</em> 稳定输出 · <em>棱镜散射</em> 近距离爆发 · <em>光锥穿透</em> 贯穿 3 个目标，对 Boss 特攻。</li>
+            <li><b>Boss 三阶段</b>：血量 66% / 33% 时切换阶段，弹幕升级；击破阶段会掉落治疗并回复能量。</li>
+            <li><b>连击</b>：3.6 秒内连续击破可叠加倍率（最高 ×1.75，超载时再 ×1.5）。</li>
+            <li><b>巡演（TOUR）</b>：从所选场景开始，连续挑战四幕；<b>直击（BOSS RUSH）</b>：直接与所选场景首领对决。</li>
+          </ul>
+        </section>
+        <section class="help-card">
+          <h3>♪ 曲库与节拍</h3>
+          <ul class="help-list">
+            <li>点击主菜单右侧「SELECTED TRACK」或「曲库管理」打开曲库：可导入本地文件（支持多选与拖拽）、扫描整个文件夹、搜索、试听、收藏、重命名、删除。</li>
+            <li>导入后会自动分析 <b>BPM</b> 与波形；BPM 会驱动节拍脉冲、场景背景呼吸、光柱与部分弹幕节奏。</li>
+            <li>内置 4 首原创电子演示曲（<code>scripts/gen-music.mjs</code> 纯 JS 合成），与四个场景一一对应。</li>
+            <li>桌面版由 <b>CPUI 音乐中枢</b>（Rust 原生窗口）管理曲库、分析波形并一键启动游戏窗口。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ 重命名 / 确认 ═══════════════ -->
+  <div id="modal-prompt" class="overlay is-hidden">
+    <div class="dialog dialog-sm">
+      <div class="dlg-kicker" id="prompt-kicker">RENAME</div>
+      <h2 class="dlg-title" id="prompt-title">重命名曲目</h2>
+      <input id="prompt-input" class="text-input" type="text" maxlength="80" autocomplete="off" />
+      <div class="dlg-actions dlg-actions-row">
+        <button class="btn" data-nav data-action="prompt-cancel"><b>取消</b></button>
+        <button class="btn btn-primary" data-nav data-action="prompt-ok"><b>确定</b></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-confirm" class="overlay is-hidden">
+    <div class="dialog dialog-sm">
+      <div class="dlg-kicker">CONFIRM</div>
+      <h2 class="dlg-title" id="confirm-title">确认删除？</h2>
+      <div class="dlg-sub" id="confirm-sub">该操作不可撤销</div>
+      <div class="dlg-actions dlg-actions-row">
+        <button class="btn" data-nav data-action="confirm-no"><b>取消</b></button>
+        <button class="btn btn-danger" data-nav data-action="confirm-yes"><b>确认删除</b></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="drop-veil" class="drop-veil is-hidden">
+    <div class="drop-box">
+      <div class="drop-ic">♪</div>
+      <div class="drop-title">松开鼠标，导入歌曲</div>
+      <div class="drop-sub">MP3 · WAV · OGG · FLAC · M4A · AAC · OPUS · WEBM</div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

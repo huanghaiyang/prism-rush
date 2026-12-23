@@ -1,0 +1,426 @@
+{
+  "at": "2026-12-23T01:15:53.153Z",
+  "baseUrl": "http://127.0.0.1:47820/",
+  "passed": 67,
+  "total": 67,
+  "failed": 0,
+  "crash": null,
+  "results": [
+    {
+      "section": "1. 桌面模式启动 / 主菜单",
+      "name": "渲染后端",
+      "ok": true,
+      "detail": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "note": true
+    },
+    {
+      "section": "1. 桌面模式启动 / 主菜单",
+      "name": "使用桌面后端（Rust 本地曲库服务）",
+      "ok": true,
+      "detail": "mode=desktop v1.0.0"
+    },
+    {
+      "section": "1. 桌面模式启动 / 主菜单",
+      "name": "内置 4 首演示曲目齐全且带波形数据",
+      "ok": true,
+      "detail": "8 首"
+    },
+    {
+      "section": "1. 桌面模式启动 / 主菜单",
+      "name": "进入 attract 待机状态（全息棱镜）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "1. 桌面模式启动 / 主菜单",
+      "name": "主菜单可见 / HUD 隐藏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "1. 桌面模式启动 / 主菜单",
+      "name": "菜单曲库列表与曲库一致",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "section": "1. 桌面模式启动 / 主菜单",
+      "name": "4 张场景卡 + 3 档难度已渲染",
+      "ok": true,
+      "detail": "4/3"
+    },
+    {
+      "section": "1. 桌面模式启动 / 主菜单",
+      "name": "当前曲目信息已填充",
+      "ok": true,
+      "detail": "星环漫游"
+    },
+    {
+      "section": "2. 主菜单 UI 交互（曲目 / 场景 / 难度 / 键盘焦点）",
+      "name": "点选曲目/场景/难度生效",
+      "ok": true,
+      "detail": "neon-runner · scene=2 · hard"
+    },
+    {
+      "section": "2. 主菜单 UI 交互（曲目 / 场景 / 难度 / 键盘焦点）",
+      "name": "菜单曲目卡同步刷新",
+      "ok": true,
+      "detail": "霓虹疾走"
+    },
+    {
+      "section": "2. 主菜单 UI 交互（曲目 / 场景 / 难度 / 键盘焦点）",
+      "name": "键盘方向键驱动菜单焦点",
+      "ok": true,
+      "detail": "start-tour"
+    },
+    {
+      "section": "3. 曲库管理弹窗",
+      "name": "曲库弹窗打开并渲染全部曲目",
+      "ok": true,
+      "detail": "8 行"
+    },
+    {
+      "section": "3. 曲库管理弹窗",
+      "name": "点击曲目行切换详情",
+      "ok": true,
+      "detail": "熔金脉冲 PRISM RUSH · 音频实验室 · 棱镜狂潮 · 原创原声 BPM 132 时长 0:44 格式 WAV 大小 5.40 MB 来源 内置原创 未选用 ✓ 选用并开"
+    },
+    {
+      "section": "3. 曲库管理弹窗",
+      "name": "收藏切换生效",
+      "ok": true,
+      "detail": "false → true"
+    },
+    {
+      "section": "3. 曲库管理弹窗",
+      "name": "点击「试听」开始播放当前曲目",
+      "ok": true,
+      "detail": "solar-pulse"
+    },
+    {
+      "section": "3. 曲库管理弹窗",
+      "name": "再次点击停止试听",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 曲库管理弹窗",
+      "name": "关闭曲库弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 巡演开局 + 键鼠操作",
+      "name": "点击「开始巡演」进入游玩并显示 HUD",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 巡演开局 + 键鼠操作",
+      "name": "开局状态正确（场景 2 霓虹矩阵 · 巡演）",
+      "ok": true,
+      "detail": "霓虹疾走"
+    },
+    {
+      "section": "4. 巡演开局 + 键鼠操作",
+      "name": "开局后全息棱镜已隐藏（无误遮挡）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 巡演开局 + 键鼠操作",
+      "name": "玩家机体在场景中且可见",
+      "ok": true,
+      "detail": "pos=(0, -270) halo=0.10"
+    },
+    {
+      "section": "4. 巡演开局 + 键鼠操作",
+      "name": "键盘 W 移动（向上）",
+      "ok": true,
+      "detail": "y -270 → 23"
+    },
+    {
+      "section": "4. 巡演开局 + 键鼠操作",
+      "name": "鼠标左键射击（产生子弹与射击计数）",
+      "ok": true,
+      "detail": "shots 0 → 11"
+    },
+    {
+      "section": "4. 巡演开局 + 键鼠操作",
+      "name": "鼠标瞄准改变机体朝向",
+      "ok": true,
+      "detail": "aim 2.47 → 0.59"
+    },
+    {
+      "section": "4. 巡演开局 + 键鼠操作",
+      "name": "数字键 2 切换武器",
+      "ok": true,
+      "detail": "weapon=1"
+    },
+    {
+      "section": "4. 巡演开局 + 键鼠操作",
+      "name": "空格冲刺进入冷却",
+      "ok": true,
+      "detail": "cd=0.92"
+    },
+    {
+      "section": "4. 巡演开局 + 键鼠操作",
+      "name": "F 键触发超载模式",
+      "ok": true,
+      "detail": "odActive=6.13"
+    },
+    {
+      "section": "5. 暂停与恢复",
+      "name": "P 键暂停并弹出暂停面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 暂停与恢复",
+      "name": "暂停面板自动聚焦首个按钮",
+      "ok": true,
+      "detail": "resume"
+    },
+    {
+      "section": "5. 暂停与恢复",
+      "name": "点击「继续战斗」恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "6. Boss 战（巡演第 3 幕 · NEON HYDRA）",
+      "name": "跳过前奏后 Boss 登场",
+      "ok": true,
+      "detail": "霓虹九头蛇 / NEON HYDRA hp=1850/1850"
+    },
+    {
+      "section": "6. Boss 战（巡演第 3 幕 · NEON HYDRA）",
+      "name": "Boss 战况",
+      "ok": true,
+      "detail": "阶段=2 敌弹=96 光柱=0 玩家已射击 204 发",
+      "note": true
+    },
+    {
+      "section": "6. Boss 战（巡演第 3 幕 · NEON HYDRA）",
+      "name": "damageBoss 造成伤害",
+      "ok": true,
+      "detail": "1213 → 436"
+    },
+    {
+      "section": "6. Boss 战（巡演第 3 幕 · NEON HYDRA）",
+      "name": "Boss 血量跨过阈值进入下一阶段",
+      "ok": true,
+      "detail": "phase=3"
+    },
+    {
+      "section": "6. Boss 战（巡演第 3 幕 · NEON HYDRA）",
+      "name": "killBoss 触发 Boss 死亡演出（慢动作）",
+      "ok": true,
+      "detail": "state=playing timeScale=0.28"
+    },
+    {
+      "section": "6. Boss 战（巡演第 3 幕 · NEON HYDRA）",
+      "name": "Boss 击破后进入幕间转场",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "6. Boss 战（巡演第 3 幕 · NEON HYDRA）",
+      "name": "转场结束进入第 4 幕「翡翠幻境」",
+      "ok": true,
+      "detail": "scene=3 翡翠幻境 已通关 1 幕"
+    },
+    {
+      "section": "6. Boss 战（巡演第 3 幕 · NEON HYDRA）",
+      "name": "暂停面板「返回主菜单」回到待机菜单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "7. 直击 Boss 模式 → 胜利结算",
+      "name": "点击「直击首领」以 Boss 模式开局",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "7. 直击 Boss 模式 → 胜利结算",
+      "name": "星环回廊 Boss 登场",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "7. 直击 Boss 模式 → 胜利结算",
+      "name": "直击 Boss 胜利后弹出结算面板",
+      "ok": true,
+      "detail": "BOSS DEFEATED · 首领击破 · 评级 A · 分数 5,018 · 1/1"
+    },
+    {
+      "section": "7. 直击 Boss 模式 → 胜利结算",
+      "name": "结算面板「返回主菜单」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 阵亡结算与重新开始",
+      "name": "玩家 HP 归零进入阵亡演出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 阵亡结算与重新开始",
+      "name": "阵亡后弹出失败结算",
+      "ok": true,
+      "detail": "GAME OVER · 星海陨落"
+    },
+    {
+      "section": "8. 阵亡结算与重新开始",
+      "name": "「再来一局」重新开局（满血 / 场景重置）",
+      "ok": true,
+      "detail": "hp=100 scene=0"
+    },
+    {
+      "section": "9. 其余场景巡览截图",
+      "name": "场景 1 开局 + Boss 正常渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "9. 其余场景巡览截图",
+      "name": "场景 2 开局 + Boss 正常渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "9. 其余场景巡览截图",
+      "name": "桌面全流程无 console/page 错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "检测到手柄并显示型号",
+      "ok": true,
+      "detail": "Xbox Wireless Controller / chip=手柄已连接：Xbox Wireless Controller"
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "手柄十字键导航菜单焦点",
+      "ok": true,
+      "detail": "start-tour"
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "手柄 A 键确认开局",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "左摇杆移动机体",
+      "ok": true,
+      "detail": "x 0 → 341"
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "RT 扳机射击",
+      "ok": true,
+      "detail": "shots 0 → 9 (fire=1)"
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "右摇杆瞄准改变朝向",
+      "ok": true,
+      "detail": "aim 2.47 → -1.57"
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "RB 切换武器",
+      "ok": true,
+      "detail": "weapon=1"
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "LT 冲刺进入冷却",
+      "ok": true,
+      "detail": "cd=0.80"
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "A 键在游戏内替代射击",
+      "ok": true,
+      "detail": "shots 23 → 37"
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "START 键暂停",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "START 键恢复战斗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "手柄震动反馈被调用",
+      "ok": true,
+      "detail": "rumbleCalls=1"
+    },
+    {
+      "section": "10. 手柄控制器（Xbox 布局 · 全流程）",
+      "name": "手柄测试无 console/page 错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "11. Web 模式（IndexedDB 上传 / 重命名 / 收藏 / 删除 / 开局）",
+      "name": "web=1 强制进入 IndexedDB 网页模式",
+      "ok": true,
+      "detail": "mode=web 曲目=4"
+    },
+    {
+      "section": "11. Web 模式（IndexedDB 上传 / 重命名 / 收藏 / 删除 / 开局）",
+      "name": "上传 WAV 音频 → 解码分析并入库（IndexedDB）",
+      "ok": true,
+      "detail": "neon_runner · 140 BPM · 41.7s · wave=160"
+    },
+    {
+      "section": "11. Web 模式（IndexedDB 上传 / 重命名 / 收藏 / 删除 / 开局）",
+      "name": "新曲目出现在曲库列表中",
+      "ok": true,
+      "detail": "5 行"
+    },
+    {
+      "section": "11. Web 模式（IndexedDB 上传 / 重命名 / 收藏 / 删除 / 开局）",
+      "name": "重命名用户曲目",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "11. Web 模式（IndexedDB 上传 / 重命名 / 收藏 / 删除 / 开局）",
+      "name": "收藏用户曲目",
+      "ok": true,
+      "detail": "false → true"
+    },
+    {
+      "section": "11. Web 模式（IndexedDB 上传 / 重命名 / 收藏 / 删除 / 开局）",
+      "name": "用户上传曲目可直接开局演奏",
+      "ok": true,
+      "detail": "冒烟测试曲 · blob:"
+    },
+    {
+      "section": "11. Web 模式（IndexedDB 上传 / 重命名 / 收藏 / 删除 / 开局）",
+      "name": "删除用户曲目（带二次确认）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "11. Web 模式（IndexedDB 上传 / 重命名 / 收藏 / 删除 / 开局）",
+      "name": "Web 模式无 console/page 错误",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

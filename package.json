@@ -1,0 +1,25 @@
+{
+  "name": "prism-rush",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PRISM RUSH 棱镜狂潮 — 2D 俯视角音乐弹幕射击游戏 · Vite + Three.js + Rust + CPUI",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite --host 127.0.0.1 --port 5173",
+    "build:web": "vite build",
+    "build:native": "node scripts/build-native.mjs",
+    "build": "npm run build:web && npm run build:native",
+    "start": "node scripts/launch.mjs",
+    "music": "node scripts/gen-music.mjs",
+    "shot": "node scripts/screenshot.mjs",
+    "test": "node scripts/smoke-test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.4"
+  }
+}
